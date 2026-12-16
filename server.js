@@ -19,7 +19,6 @@ fastify.register(cors, {
   allowedHeaders: ['Content-Type', 'Authorization'],
 });
 
-fastify.register(websocketPlugin);
 fastify.register(userRoutes);
 fastify.register(stockRoutes);
 
@@ -37,4 +36,9 @@ const start = async () => {
   }
 };
 
-start();
+if (require.main === module) {
+  fastify.register(websocketPlugin);
+  start();
+}
+
+module.exports = fastify;
