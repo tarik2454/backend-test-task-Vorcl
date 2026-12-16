@@ -2,7 +2,7 @@ const { MongoClient } = require('mongodb');
 
 require('dotenv').config();
 
-const mongoUrl = process.env.MONGO_URL;
+const mongoUrl = process.env.DB_HOST;
 
 const url = mongoUrl;
 const dbName = 'backend-test-task-Vorcl';
